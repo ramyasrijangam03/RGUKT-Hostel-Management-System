@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notices · RGUKT Hostel Portal</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css?v=5">
+<style>
+  /* Notices page styles (self-contained so this page looks right on its own) */
+  body{background:#fff}
+  .footer{background:#7d0a0a}
+  .wrap{max-width:1180px;margin:0 auto;width:100%;padding:22px 24px 44px}
+  .panel-n{background:#fdfaf8;border:1px solid #efe4df;border-radius:10px;padding:20px 18px 26px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .nthead{display:flex;gap:16px;align-items:center;padding-left:4px}
+  .nthead .sq{width:40px;height:40px;flex:none;border-radius:8px;background:#7d0a0a;color:#fff;display:grid;place-items:center;font-size:18px}
+  .nthead h1{margin:0;font-size:22px;color:#7d0a0a;line-height:1.2}
+  .nthead p{margin:3px 0 0;font-size:12px;color:#44546a}
+  .nttable{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #eadfda;border-radius:8px;overflow:hidden;background:#fff;margin-top:16px;font-size:13px}
+  .nttable th{background:#f8efeb;color:#222;font-weight:700;padding:14px 16px;border-bottom:1px solid #eadfda;text-align:left}
+  .nttable th i{color:#7d0a0a;margin-right:8px}
+  .nttable td{padding:14px 16px;color:#2b3445;border-bottom:1px solid #eee5e1;white-space:normal}
+  .nttable tr:last-child td{border-bottom:0}
+  .nttable th+th,.nttable td+td{border-left:1px solid #eadfda}
+  .nttable .c1{width:68px}.nttable .c3{width:170px}.nttable .c4{width:100px}
+  .vw{display:inline-flex;align-items:center;gap:8px;color:#7d0a0a;font-weight:600;font-size:12px;text-decoration:none}
+  .vw span{text-decoration:underline}
+  .vw i{color:#7d0a0a}
+  .ntnote{margin:16px 0 0 4px;font-size:12.5px;color:#333}
+  .ntnote a{color:#7d0a0a;font-weight:600;text-decoration:underline}
+  .ntnote i{color:#7d0a0a;margin:0 4px 0 6px}
+  @media(max-width:600px){.nttable .c3{width:110px}.nttable th,.nttable td{padding:10px}}
+</style>
+</head>
+<body data-page="notices">
+<div id="hdr"></div>
+
+<main class="wrap">
+  <div class="panel-n">
+    <div class="nthead">
+      <span class="sq"><i class="fa-solid fa-bullhorn"></i></span>
+      <div>
+        <h1>Latest RGUKT Notifications</h1>
+        <p>Stay updated with the latest circulars, announcements and important notices from RGUKT.</p>
+      </div>
+    </div>
+
+    <table class="nttable">
+      <thead>
+        <tr>
+          <th class="c1">S.No</th>
+          <th class="c2"><i class="fa-solid fa-file-lines"></i>Title</th>
+          <th class="c3"><i class="fa-regular fa-calendar"></i>Date</th>
+          <th class="c4"><i class="fa-solid fa-eye"></i>View</th>
+        </tr>
+      </thead>
+      <tbody id="rows"><tr><td colspan="4">Loading…</td></tr></tbody>
+    </table>
+
+    <p class="ntnote">For more official updates, visit
+      <a href="https://rgukt.in" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>RGUKT-AP Official Website</a>
+    </p>
+  </div>
+</main>
+
+<div id="ftr"></div>
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  function renderNotices(r) {
+    document.getElementById('rows').innerHTML = r.length ? r.map((n, i) =>
+      '<tr><td>' + (i + 1) + '</td><td>' + esc(n.title) + '</td><td>' + fmtDate(n.notice_date) + '</td>' +
+      '<td><a class="vw" href="' + esc(n.link) + '"' + (/^https?:/.test(n.link) ? ' target="_blank" rel="noopener"' : '') + '>' +
+      '<i class="fa-solid fa-eye"></i><span>View</span></a></td></tr>').join('')
+      : '<tr><td colspan="4">No notices yet.</td></tr>';
+  }
+  api('/notices').then(renderNotices).catch(() => {
+    document.getElementById('rows').innerHTML = '<tr><td colspan="4">Could not load notices.</td></tr>';
+  });
+</script>
+</body>
+</html>

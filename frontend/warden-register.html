@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=7">
+    <title>Warden Registration · RGUKT Hostel Portal</title>
+</head>
+
+<body class="staff-auth-body" data-staff-role="warden">
+    <main class="staff-auth">
+        <aside class="staff-auth-aside">
+            <a class="staff-brand" href="index.html">
+                <span class="logo"><img src="images/logo.png" alt="RGUKT logo"></span>
+                <span><b>RGUKT</b><small>Rajiv Gandhi University of Knowledge Technologies</small></span>
+            </a>
+            <span class="staff-tagline">Knowledge <i></i> Innovation <i></i> Excellence</span>
+            <div class="staff-aside-title">
+                <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                <div>
+                    <h1 id="panelTitle">Warden Registration</h1>
+                    <p id="panelDescription">Register to request access to the warden dashboard</p>
+                </div>
+            </div>
+            <div class="staff-aside-photo" role="img" aria-label="RGUKT campus"></div>
+        </aside>
+
+        <section class="staff-auth-content">
+            <form class="staff-auth-card" id="staffRegisterForm">
+                <div class="staff-card-heading">
+                    <i id="registerIcon" class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                    <div>
+                        <h2 id="formTitle">Warden Registration</h2>
+                        <p id="formDescription">Fill in the details below to register as a warden</p>
+                    </div>
+                </div>
+                <div class="staff-form-grid">
+                    <div class="staff-input"><label for="staffName">Full Name <span>*</span></label>
+                        <div class="staff-control"><i class="fa-regular fa-user" aria-hidden="true"></i>
+                            <input id="staffName" name="name" required maxlength="100" autocomplete="name"
+                                placeholder="Enter your full name"></div>
+                    </div>
+                    <div class="staff-input"><label for="staffEmployeeId">Employee ID <span>*</span></label>
+                        <div class="staff-control"><i class="fa-regular fa-id-card" aria-hidden="true"></i>
+                            <input id="staffEmployeeId" name="employeeId" required minlength="2" maxlength="40"
+                                pattern="[A-Za-z0-9][A-Za-z0-9._\-]{1,39}"
+                                autocomplete="off" placeholder="Enter your employee ID"></div>
+                    </div>
+                    <div class="staff-input"><label for="staffEmail">Email Address <span>*</span></label>
+                        <div class="staff-control"><i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                            <input id="staffEmail" name="email" type="email" required maxlength="100"
+                                pattern="[A-Za-z0-9._%+\x2d]+@rgukt\.ac\.in" title="Use your @rgukt.ac.in email"
+                                autocomplete="email" placeholder="yourname@rgukt.ac.in"></div>
+                    </div>
+                    <div class="staff-input"><label for="staffPhone">Mobile Number <span>*</span></label>
+                        <div class="staff-control"><i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <input id="staffPhone" name="phone" type="tel" required minlength="7" maxlength="15"
+                                autocomplete="tel" placeholder="Enter your mobile number"></div>
+                    </div>
+                    <div class="staff-input"><label for="staffCampus">Select Campus <span>*</span></label>
+                        <div class="staff-control"><i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                            <select id="staffCampus" name="campus" required></select></div>
+                    </div>
+                    <div class="staff-input" id="hostelField" hidden>
+                        <label for="staffHostel">Hostel Assignment <span>*</span></label>
+                        <div class="staff-control"><i class="fa-solid fa-building" aria-hidden="true"></i>
+                            <select id="staffHostel" name="hostelName">
+                                <option value="">Select campus first</option>
+                            </select></div>
+                    </div>
+                    <div class="staff-input" id="designationField" hidden>
+                        <label for="staffDesignation">Designation <span>*</span></label>
+                        <div class="staff-control"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                            <select id="staffDesignation" name="designation">
+                                <option value="">Select designation</option>
+                                <option>Campus Administrator</option>
+                                <option>Hostel Administrator</option>
+                                <option>System Administrator</option>
+                            </select></div>
+                    </div>
+                    <div class="staff-input"><label id="usernameLabel" for="staffUsername">Username <span>*</span></label>
+                        <div class="staff-control"><i class="fa-regular fa-user" aria-hidden="true"></i>
+                            <input id="staffUsername" name="username" required minlength="3" maxlength="40"
+                                pattern="[A-Za-z0-9][A-Za-z0-9._\x2d]{2,39}" autocomplete="username"
+                                placeholder="Choose a username"></div>
+                    </div>
+                    <div class="staff-input"><label for="staffPassword">Password <span>*</span></label>
+                        <div class="staff-control"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+                            <input id="staffPassword" name="password" type="password" required minlength="8"
+                                autocomplete="new-password" placeholder="At least 8 characters">
+                            <button class="staff-password-toggle" type="button" data-toggle-password="staffPassword"
+                                aria-label="Show password"><i class="fa-regular fa-eye"
+                                    aria-hidden="true"></i></button></div>
+                    </div>
+                    <div class="staff-input"><label for="staffConfirmPassword">Confirm Password <span>*</span></label>
+                        <div class="staff-control"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+                            <input id="staffConfirmPassword" name="confirmPassword" type="password" required
+                                minlength="8" autocomplete="new-password" placeholder="Confirm your password">
+                            <button class="staff-password-toggle" type="button"
+                                data-toggle-password="staffConfirmPassword" aria-label="Show password">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i></button></div>
+                    </div>
+                </div>
+                <p class="staff-approval-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    Staff registrations are reviewed by an existing administrator before dashboard access is enabled.
+                </p>
+                <button class="staff-submit" type="submit"><i class="fa-solid fa-user-plus"
+                        aria-hidden="true"></i> Register</button>
+                <div id="registrationMessage" role="alert" aria-live="polite"></div>
+                <p class="staff-auth-foot">Already have an account? <a href="login.html">Login</a></p>
+            </form>
+        </section>
+    </main>
+    <footer class="footer maroon">Rajiv Gandhi University of Knowledge Technologies © Hostel Administration</footer>
+    <script src="js/api.js"></script>
+    <script src="js/staff-registration.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><link rel="stylesheet" href="css/style.css?v=5"><title>Services · RGUKT Hostel Portal</title></head><body class="svcbody" data-page="services" data-footer="maroon"><div id="hdr"></div>
+<main class="svcmain">
+<div class="svchead"><span class="sq"><i class="fa-solid fa-table-cells-large"></i></span><h1>Our Services</h1></div>
+<p class="lead">We provide a range of hostel management services to make your stay safe, comfortable and convenient.</p>
+<div class="svc">
+<div class="card"><span class="ico"><i class="fa-solid fa-bed"></i></span><h3>Hostel Allocation</h3><p>View available rooms and apply for hostel room allocation based on your preferences.</p><a class="go" data-to="room" href="dashboard.html#room">Choose Now <i class="fa-solid fa-arrow-right"></i></a></div>
+<div class="card"><span class="ico"><i class="fa-solid fa-file-circle-plus"></i></span><h3>Outpass Issuing</h3><p>Request an outpass, track your outpass status and get approval from your warden.</p><a class="go" data-to="outpass" href="dashboard.html#outpass">Apply Now <i class="fa-solid fa-arrow-right"></i></a></div>
+<div class="card"><span class="ico"><i class="fa-solid fa-triangle-exclamation"></i></span><h3>Hostel Issues &amp; Complaints</h3><p>Register hostel related issues and track the status of your complaints.</p><a class="go" data-to="complaint" href="dashboard.html#complaint">Raise Ticket <i class="fa-solid fa-arrow-right"></i></a></div>
+<div class="card"><span class="ico"><i class="fa-solid fa-utensils"></i></span><h3>Mess Management</h3><p>View mess menu, give feedback and report mess complaints.</p><a class="go" data-to="mess" href="dashboard.html#mess">View Menu &amp; Feedback <i class="fa-solid fa-arrow-right"></i></a></div>
+<div class="card wide"><span class="ico"><i class="fa-solid fa-table-list"></i></span><div class="txt"><h3>Student Hostel Information</h3><p>View hostel rules, timings, facilities and more.</p></div><a class="go" href="hostel-info.html">View Details <i class="fa-solid fa-arrow-right"></i></a></div>
+</div></main>
+<div id="ftr"></div><script src="js/api.js"></script><script src="js/layout.js"></script><script>
+// Visitors who are not logged in are sent to the login page first
+if(!localStorage.getItem('token'))document.querySelectorAll('.svc .go[data-to]').forEach(a=>a.href='login.html');
+</script></body></html>
